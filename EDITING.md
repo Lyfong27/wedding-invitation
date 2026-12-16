@@ -2,9 +2,25 @@
 
 The public site is deployed from this folder to GitHub Pages. Edit `site-config.js` to change the couple names, date/time, venue, map link, photo paths, music file, or RSVP endpoint. After changing files, commit and push them to the `main` branch to publish the update.
 
-## Photos and music
+## Add your own photos and music on GitHub
 
-Add your image files to an `images` folder and list their paths in `photoUrls`, for example `["images/couple-1.jpg", "images/couple-2.jpg"]`. Add an audio file to the repository and set `musicUrl`, for example `"music/wedding-song.mp3"`. Leave either value empty until the files are ready.
+1. Open the repository on GitHub and open the `images` folder.
+2. Select **Add file → Upload files**, choose your JPG or PNG photos, then commit the upload to `main`.
+3. Open `site-config.js`, select the pencil icon, and list the exact uploaded paths in `photoUrls`. For example:
+
+   ```js
+   photoUrls: ["images/couple-1.jpg", "images/couple-2.jpg"],
+   ```
+
+4. Commit the settings change to `main`. The site redeploys automatically.
+
+To add original music, upload an MP3 or OGG file into the `music` folder in the same way, then set its exact path:
+
+```js
+musicUrl: "music/our-song.mp3",
+```
+
+The gallery displays up to four photos. Keep the filenames and letter case exactly the same as the uploaded files.
 
 ## Collecting RSVPs in Google Sheets
 
