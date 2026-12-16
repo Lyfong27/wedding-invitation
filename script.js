@@ -1,60 +1,255 @@
-const weddingDate = new Date("2026-12-16T17:00:00+07:00");
-const countdownFields = {
-  days: document.querySelector("#days"),
-  hours: document.querySelector("#hours"),
-  minutes: document.querySelector("#minutes"),
-  seconds: document.querySelector("#seconds"),
-};
-const countdownNote = document.querySelector("#countdown-note");
+const config = window.INVITATION_CONFIG;
+if (!config) throw new Error("site-config.js did not load.");
+
+const weddingDate = new Date(config.weddingDate);
+if (Number.isNaN(weddingDate.getTime())) {
+  throw new Error("Set a valid weddingDate in site-config.js.");
+}
+
+let language = "km";
+const englishText = [...document.querySelectorAll("[data-english]")].map((element) => {
+  element.dataset.khmer = element.textContent.trim();
+  return element;
+});
+const placeholderFields = [...document.querySelectorAll("[data-english-placeholder]")].map((field) => {
+  field.dataset.khmerPlaceholder = field.placeholder;
+  return field;
+});
+
+function getDateParts() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Phnom_Penh",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).formatToParts(weddingDate).reduce((parts, part) => {
+    parts[part.type] = part.value;
+    return parts;
+  }, {});
+  if (language === "en") return parts;
+
+  const khmerWeekdays = {
+    Sunday: "អាទិត្យ",
+    Monday: "ចន្ទ",
+    Tuesday: "អង្គារ",
+    Wednesday: "ពុធ",
+    Thursday: "ព្រហស្បតិ៍",
+    Friday: "សុក្រ",
+    Saturday: "សៅរ៍",
+  };
+  const khmerMonths = {
+    January: "មករា",
+    February: "កុម្ភៈ",
+    March: "មីនា",
+    April: "មេសា",
+    May: "ឧសភា",
+    June: "មិថុនា",
+    July: "កក្កដា",
+    August: "សីហា",
+    September: "កញ្ញា",
+    October: "តុលា",
+    November: "វិច្ឆិកា",
+    December: "ធ្នូ",
+  };
+  const toKhmerDigits = (value) => value.replace(/\d/g, (digit) => "០១២៣៤៥៦៧៨៩"[Number(digit)]);
+  parts.weekday = khmerWeekdays[parts.weekday];
+  parts.month = khmerMonths[parts.month];
+  ["day", "year", "hour", "minute"].forEach((key) => {
+    parts[key] = toKhmerDigits(parts[key]);
+  });
+  parts.dayPeriod = parts.dayPeriod === "AM" ? "ព្រឹក" : "ល្ងាច";
+  return parts;
+}
+
+function formattedEventDate() {
+  const parts = getDateParts();
+  if (language === "en") {
+    return `${parts.weekday}, ${parts.month} ${parts.day}, ${parts.year} · ${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
+  }
+  return `ថ្ងៃ${parts.weekday} ទី${parts.day} ខែ${parts.month} ឆ្នាំ${parts.year} · ម៉ោង ${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
+}
+
+function updateDateCard() {
+  const parts = getDateParts();
+  document.querySelector("#date-weekday").textContent = language === "km" ? `ថ្ងៃ${parts.weekday}` : parts.weekday;
+  document.querySelector("#date-day").textContent = parts.day;
+  document.querySelector("#date-month").textContent = language === "km"
+    ? `ខែ${parts.month} · ${parts.year}`
+    : `${parts.month} · ${parts.year}`;
+  document.querySelector("#date-time").textContent = language === "km"
+    ? `ម៉ោង ${parts.hour}:${parts.minute} ${parts.dayPeriod}`
+    : `${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
+}
 
 function updateCountdown() {
+  const fields = {
+    days: document.querySelector("#days"),
+    hours: document.querySelector("#hours"),
+    minutes: document.querySelector("#minutes"),
+    seconds: document.querySelector("#seconds"),
+  };
+  const note = document.querySelector("#countdown-note");
   const remaining = weddingDate.getTime() - Date.now();
 
   if (remaining <= 0) {
-    Object.values(countdownFields).forEach((field) => {
+    Object.values(fields).forEach((field) => {
       field.textContent = "0";
     });
-    countdownNote.textContent = "សូមអបអរសាទរ! ថ្ងៃពិសេសរបស់យើងបានមកដល់ហើយ។";
+    note.textContent = language === "km"
+      ? "សូមអបអរសាទរ! ថ្ងៃពិសេសរបស់យើងបានមកដល់ហើយ។"
+      : "Congratulations! Our special day is here.";
     return;
   }
 
   const seconds = Math.floor(remaining / 1000);
-  countdownFields.days.textContent = String(Math.floor(seconds / 86400));
-  countdownFields.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
-  countdownFields.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
-  countdownFields.seconds.textContent = String(seconds % 60).padStart(2, "0");
+  fields.days.textContent = String(Math.floor(seconds / 86400));
+  fields.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+  fields.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  fields.seconds.textContent = String(seconds % 60).padStart(2, "0");
+  note.textContent = formattedEventDate();
 }
 
-updateCountdown();
-window.setInterval(updateCountdown, 1000);
+function applyLanguage() {
+  document.documentElement.lang = language;
+  englishText.forEach((element) => {
+    element.textContent = language === "en" ? element.dataset.english : element.dataset.khmer;
+  });
+  placeholderFields.forEach((field) => {
+    field.placeholder = language === "en"
+      ? field.dataset.englishPlaceholder
+      : field.dataset.khmerPlaceholder;
+  });
+
+  const languageButton = document.querySelector("#language-toggle");
+  languageButton.textContent = language === "km" ? "English" : "ភាសាខ្មែរ";
+  languageButton.setAttribute("aria-label", language === "km" ? "Switch to English" : "ប្តូរទៅភាសាខ្មែរ");
+
+  document.querySelector("#hero-date").textContent = formattedEventDate();
+  document.querySelector("#venue-name").textContent = language === "km"
+    ? config.venueKhmer
+    : config.venueEnglish;
+  document.querySelector("#venue-address").textContent = config.venueAddress
+    || (language === "km" ? "សូមបញ្ចូលឈ្មោះ និងអាសយដ្ឋានទីតាំងពិតប្រាកដនៅទីនេះ" : "Add your venue address in site-config.js");
+  document.querySelector("#maps-link").href = config.mapsUrl;
+  document.querySelector("#rsvp-note").textContent = config.googleSheetsUrl
+    ? (language === "km" ? "ការឆ្លើយតបនឹងត្រូវបានផ្ញើទៅ Google Sheets។" : "Your response will be sent to Google Sheets.")
+    : (language === "km" ? "សារត្រូវរក្សាទុកក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ រហូតដល់កំណត់ Google Sheets។" : "Responses stay in this browser until Google Sheets is configured.");
+
+  updateDateCard();
+  updateCountdown();
+  updateMusicLabel();
+  renderWishes();
+}
+
+document.querySelector("#groom-name").textContent = config.groomName;
+document.querySelector("#bride-name").textContent = config.brideName;
+document.querySelector("#groom-name-detail").textContent = config.groomName;
+document.querySelector("#bride-name-detail").textContent = config.brideName;
+document.querySelector("#footer-groom").textContent = config.groomName;
+document.querySelector("#footer-bride").textContent = config.brideName;
+document.querySelector("#maps-link").href = config.mapsUrl;
+
+document.querySelector("#language-toggle").addEventListener("click", () => {
+  language = language === "km" ? "en" : "km";
+  applyLanguage();
+});
+
+const audio = document.querySelector("#background-music");
+const musicButton = document.querySelector("#music-toggle");
+if (config.musicUrl) {
+  audio.src = config.musicUrl;
+  musicButton.disabled = false;
+}
+
+function updateMusicLabel() {
+  const playing = !audio.paused;
+  musicButton.textContent = playing
+    ? (language === "km" ? "♫ បិទតន្ត្រី" : "♫ Pause music")
+    : (language === "km" ? "♫ បើកតន្ត្រី" : "♫ Play music");
+  musicButton.setAttribute("aria-pressed", String(playing));
+}
+
+musicButton.addEventListener("click", async () => {
+  try {
+    if (audio.paused) await audio.play();
+    else audio.pause();
+    updateMusicLabel();
+  } catch (error) {
+    console.error("Could not play the configured music file.", error);
+    window.alert(language === "km"
+      ? "មិនអាចចាក់តន្ត្រីបានទេ។ សូមពិនិត្យ musicUrl ក្នុង site-config.js។"
+      : "Music could not be played. Check musicUrl in site-config.js.");
+  }
+});
+audio.addEventListener("pause", updateMusicLabel);
+audio.addEventListener("play", updateMusicLabel);
 
 document.querySelector("#calendar-button").addEventListener("click", () => {
-  const start = "20261216T100000Z";
-  const end = "20261216T130000Z";
+  const toIcsUtc = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const endDate = new Date(weddingDate.getTime() + 3 * 60 * 60 * 1000);
+  const escapeIcs = (value) => String(value).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
   const calendarEvent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Wedding Invitation//KM",
     "BEGIN:VEVENT",
-    `DTSTART:${start}`,
-    `DTEND:${end}`,
-    "SUMMARY:សិរីមង្គលអាពាហ៍ពិពាហ៍ សុខជា និង ស្រីនូ",
-    "LOCATION:ភ្នំពេញ\\, កម្ពុជា",
-    "DESCRIPTION:សូមចូលរួមអបអរសាទរពិធីអាពាហ៍ពិពាហ៍",
+    `DTSTART:${toIcsUtc(weddingDate)}`,
+    `DTEND:${toIcsUtc(endDate)}`,
+    `SUMMARY:${escapeIcs(`Wedding celebration: ${config.groomName} & ${config.brideName}`)}`,
+    `LOCATION:${escapeIcs(config.venueAddress || config.venueKhmer)}`,
+    "DESCRIPTION:Join us to celebrate our wedding.",
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
   const file = new Blob([calendarEvent], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(file);
+  link.href = url;
   link.download = "wedding-invitation.ics";
   link.click();
-  URL.revokeObjectURL(link.href);
+  URL.revokeObjectURL(url);
+});
+
+const galleryButtons = [...document.querySelectorAll("[data-photo-index]")];
+const photoUrls = Array.isArray(config.photoUrls) ? config.photoUrls : [];
+const photoViewer = document.querySelector("#photo-viewer");
+const photoViewerImage = document.querySelector("#photo-viewer-image");
+
+galleryButtons.forEach((button, index) => {
+  const photoUrl = photoUrls[index];
+  if (!photoUrl) return;
+
+  const image = document.createElement("img");
+  image.src = photoUrl;
+  image.alt = `${language === "km" ? "រូបថត" : "Photo"} ${index + 1}`;
+  image.loading = "lazy";
+  button.prepend(image);
+  button.disabled = false;
+  button.addEventListener("click", () => {
+    photoViewerImage.src = photoUrl;
+    photoViewerImage.alt = image.alt;
+    photoViewer.showModal();
+  });
+});
+
+document.querySelector("#photo-viewer-close").addEventListener("click", () => photoViewer.close());
+photoViewer.addEventListener("click", (event) => {
+  if (event.target === photoViewer) photoViewer.close();
 });
 
 const form = document.querySelector("#rsvp-form");
 const wishesList = document.querySelector("#wishes-list");
 const storageKey = "wedding-invitation-wishes";
+
+if (config.googleSheetsUrl) {
+  form.action = config.googleSheetsUrl;
+  form.method = "post";
+  form.target = "_blank";
+}
 
 function readWishes() {
   try {
@@ -75,7 +270,9 @@ function renderWishes() {
     name.textContent = wish.name;
     const meta = document.createElement("span");
     meta.className = "wish-meta";
-    meta.textContent = `· ${wish.attendance}`;
+    meta.textContent = `· ${wish.attendance === "yes"
+      ? (language === "km" ? "ចូលរួម" : "Attending")
+      : (language === "km" ? "មិនអាចចូលរួម" : "Unable to attend")}`;
     const message = document.createElement("p");
     message.textContent = wish.message;
     article.append(name, meta, message);
@@ -83,28 +280,32 @@ function renderWishes() {
   });
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
+if (!config.googleSheetsUrl) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
 
-  const formData = new FormData(form);
-  const wish = {
-    name: String(formData.get("name")).trim(),
-    attendance: String(formData.get("attendance")),
-    message: String(formData.get("message")).trim(),
-  };
-  if (!wish.name || !wish.message) return;
+    const formData = new FormData(form);
+    const wish = {
+      name: String(formData.get("name")).trim(),
+      attendance: String(formData.get("attendance")),
+      message: String(formData.get("message")).trim(),
+    };
+    if (!wish.name || !wish.message) return;
 
-  try {
-    const wishes = readWishes();
-    wishes.push(wish);
-    localStorage.setItem(storageKey, JSON.stringify(wishes));
-    form.reset();
-    renderWishes();
-  } catch (error) {
-    console.error("Could not save your wish.", error);
-    window.alert("មិនអាចរក្សាទុកសារបានទេ។ សូមព្យាយាមម្តងទៀត។");
-  }
-});
+    try {
+      const wishes = readWishes();
+      wishes.push(wish);
+      localStorage.setItem(storageKey, JSON.stringify(wishes));
+      form.reset();
+      renderWishes();
+    } catch (error) {
+      console.error("Could not save your wish.", error);
+      window.alert(language === "km"
+        ? "មិនអាចរក្សាទុកសារបានទេ។ សូមព្យាយាមម្តងទៀត។"
+        : "Your wish could not be saved. Please try again.");
+    }
+  });
+}
 
-renderWishes();
+applyLanguage();

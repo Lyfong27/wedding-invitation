@@ -7,25 +7,30 @@
     <meta name="description" content="សូមចូលរួមអបអរសាទរពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។">
     <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ | សុខជា &amp; ស្រីនូ</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="site-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
       <header class="hero" id="home">
         <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="hero-tools">
+          <button class="hero-tool" id="language-toggle" type="button" aria-label="Switch language">English</button>
+          <button class="hero-tool" id="music-toggle" type="button" aria-pressed="false" disabled>♫ បើកតន្ត្រី</button>
+        </div>
         <div class="hero-content">
-          <p class="eyebrow">សូមគោរពអញ្ជើញ</p>
+          <p class="eyebrow" data-english="You are invited">សូមគោរពអញ្ជើញ</p>
           <div class="gold-rule" aria-hidden="true"><span>✦</span></div>
-          <p class="hero-kicker">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
+          <p class="hero-kicker" data-english="Wedding celebration">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
           <h1>
-            <span>វឿន សុខជា</span>
-            <small>និង</small>
-            <span>វុធ ស្រីនូ</span>
+            <span id="groom-name">វឿន សុខជា</span>
+            <small data-english="and">និង</small>
+            <span id="bride-name">វុធ ស្រីនូ</span>
           </h1>
-          <p class="hero-date">ថ្ងៃពុធ ទី១៦ ខែធ្នូ ឆ្នាំ២០២៦ · ម៉ោង ៥:០០ ល្ងាច</p>
+          <p class="hero-date" id="hero-date">ថ្ងៃពុធ ទី១៦ ខែធ្នូ ឆ្នាំ២០២៦ · ម៉ោង ៥:០០ ល្ងាច</p>
           <a class="scroll-cue" href="#invitation">
             <span class="scroll-icon" aria-hidden="true">⌄</span>
-            <span>សូមអូសចុះក្រោម</span>
+            <span data-english="Scroll to explore">សូមអូសចុះក្រោម</span>
           </a>
         </div>
         <div class="hero-corner hero-corner-left" aria-hidden="true">❧</div>
@@ -37,33 +42,33 @@
           <p class="section-kicker">A CELEBRATION OF LOVE</p>
           <div class="couple-line">
             <div>
-              <span class="label">កូនប្រុស</span>
-              <strong>វឿន សុខជា</strong>
+              <span class="label" data-english="Groom">កូនប្រុស</span>
+              <strong id="groom-name-detail">វឿន សុខជា</strong>
             </div>
             <span class="ampersand" aria-hidden="true">&amp;</span>
             <div>
-              <span class="label">កូនស្រី</span>
-              <strong>វុធ ស្រីនូ</strong>
+              <span class="label" data-english="Bride">កូនស្រី</span>
+              <strong id="bride-name-detail">វុធ ស្រីនូ</strong>
             </div>
           </div>
           <div class="ornament" aria-hidden="true">❧ <span>✧</span> ❧</div>
-          <h2>យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ</h2>
-          <p class="invitation-copy">
+          <h2 data-english="We are honored to invite you">យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ</h2>
+          <p class="invitation-copy" data-english="With the blessings of our families, we warmly invite you to join us as we celebrate our wedding. Your presence and good wishes will make our day even more special.">
             សម្តេច ទ្រង់ ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី
             អ្នកនាង កញ្ញា ព្រមទាំងប្រិយមិត្ត អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស
             ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្តី ជ័យមង្គល ក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។
           </p>
           <div class="date-card">
-            <span>ថ្ងៃពុធ</span>
-            <strong>១៦</strong>
-            <span>ខែធ្នូ · ២០២៦</span>
-            <span class="date-time">ម៉ោង ៥ ល្ងាច</span>
+            <span id="date-weekday">ថ្ងៃពុធ</span>
+            <strong id="date-day">១៦</strong>
+            <span id="date-month">ខែធ្នូ · ២០២៦</span>
+            <span class="date-time" id="date-time">ម៉ោង ៥ ល្ងាច</span>
           </div>
         </section>
 
         <section class="section countdown-section" aria-labelledby="countdown-title">
           <p class="section-kicker">THE BIG DAY</p>
-          <h2 id="countdown-title">រាប់ថយក្រោយដល់ថ្ងៃមង្គល</h2>
+          <h2 id="countdown-title" data-english="Countdown to our wedding">រាប់ថយក្រោយដល់ថ្ងៃមង្គល</h2>
           <div class="countdown" aria-live="polite">
             <div><strong id="days">--</strong><span>ថ្ងៃ</span></div>
             <div><strong id="hours">--</strong><span>ម៉ោង</span></div>
@@ -71,59 +76,59 @@
             <div><strong id="seconds">--</strong><span>វិនាទី</span></div>
           </div>
           <p id="countdown-note" class="countdown-note">ថ្ងៃពុធ ទី១៦ ខែធ្នូ ឆ្នាំ២០២៦ · ម៉ោង ៥:០០ ល្ងាច</p>
-          <button class="button button-outline" id="calendar-button" type="button">＋ កត់ចូលក្នុងប្រតិទិនអ្នក</button>
+          <button class="button button-outline" id="calendar-button" type="button" data-english="＋ Add to your calendar">＋ កត់ចូលក្នុងប្រតិទិនអ្នក</button>
         </section>
 
         <section class="section schedule-section" id="schedule">
           <p class="section-kicker">A DAY TO REMEMBER</p>
-          <h2>របៀបវារៈកម្មវិធី</h2>
+          <h2 data-english="Wedding day schedule">របៀបវារៈកម្មវិធី</h2>
           <div class="schedule-list">
             <article class="schedule-day">
-              <h3>ថ្ងៃអង្គារ · ទី១៥ ខែធ្នូ ឆ្នាំ២០២៦</h3>
-              <div class="schedule-item"><time>៣:០០ រសៀល</time><span>ពិធីសែនក្រុងពាលី</span></div>
-              <div class="schedule-item"><time>៤:០០ រសៀល</time><span>ពិធីសូត្រមន្ត</span></div>
+              <h3 data-english="Tuesday · December 15, 2026">ថ្ងៃអង្គារ · ទី១៥ ខែធ្នូ ឆ្នាំ២០២៦</h3>
+              <div class="schedule-item"><time data-english="3:00 PM">៣:០០ រសៀល</time><span data-english="Traditional blessing ceremony">ពិធីសែនក្រុងពាលី</span></div>
+              <div class="schedule-item"><time data-english="4:00 PM">៤:០០ រសៀល</time><span data-english="Monk blessing ceremony">ពិធីសូត្រមន្ត</span></div>
             </article>
             <article class="schedule-day">
-              <h3>ថ្ងៃពុធ · ទី១៦ ខែធ្នូ ឆ្នាំ២០២៦</h3>
-              <div class="schedule-item"><time>៧:០០ ព្រឹក</time><span>ពិធីហែក្បួនខាន់ស្លា</span></div>
-              <div class="schedule-item"><time>៨:៣០ ព្រឹក</time><span>ពិធីពិសាស្លាកំណត់</span></div>
-              <div class="schedule-item"><time>១០:០០ ព្រឹក</time><span>ពិធីបង្វិលពពិល និងកាត់សក់បង្កក់សិរី</span></div>
-              <div class="schedule-item"><time>១១:០០ ព្រឹក</time><span>ពិធីសែនចងដៃ និងពិសាអាហារថ្ងៃត្រង់</span></div>
-              <div class="schedule-item"><time>៥:០០ ល្ងាច</time><span>ទទួលភ្ញៀវកិត្តិយស និងពិសាភោជនាហារ</span></div>
+              <h3 data-english="Wednesday · December 16, 2026">ថ្ងៃពុធ · ទី១៦ ខែធ្នូ ឆ្នាំ២០២៦</h3>
+              <div class="schedule-item"><time data-english="7:00 AM">៧:០០ ព្រឹក</time><span data-english="Groom's procession">ពិធីហែក្បួនខាន់ស្លា</span></div>
+              <div class="schedule-item"><time data-english="8:30 AM">៨:៣០ ព្រឹក</time><span data-english="Traditional betrothal ceremony">ពិធីពិសាស្លាកំណត់</span></div>
+              <div class="schedule-item"><time data-english="10:00 AM">១០:០០ ព្រឹក</time><span data-english="Blessing and hair-cutting ceremony">ពិធីបង្វិលពពិល និងកាត់សក់បង្កក់សិរី</span></div>
+              <div class="schedule-item"><time data-english="11:00 AM">១១:០០ ព្រឹក</time><span data-english="Wrist-tying ceremony and lunch">ពិធីសែនចងដៃ និងពិសាអាហារថ្ងៃត្រង់</span></div>
+              <div class="schedule-item"><time data-english="5:00 PM">៥:០០ ល្ងាច</time><span data-english="Evening reception and dinner">ទទួលភ្ញៀវកិត្តិយស និងពិសាភោជនាហារ</span></div>
             </article>
           </div>
         </section>
 
         <section class="section location-section" id="location">
           <p class="section-kicker">JOIN US</p>
-          <h2>ទីតាំងកម្មវិធី</h2>
+          <h2 data-english="Venue">ទីតាំងកម្មវិធី</h2>
           <div class="map-card" aria-label="ទីតាំងកម្មវិធីនៅភ្នំពេញ">
             <span class="map-road road-one"></span>
             <span class="map-road road-two"></span>
             <span class="map-road road-three"></span>
             <span class="map-pin" aria-hidden="true">♥</span>
-            <span class="map-label">ភ្នំពេញ · កម្ពុជា</span>
+            <span class="map-label" id="venue-name">ភ្នំពេញ · កម្ពុជា</span>
           </div>
-          <p class="venue-note">សូមបញ្ចូលឈ្មោះ និងអាសយដ្ឋានទីតាំងពិតប្រាកដនៅទីនេះ</p>
-          <a class="button button-gold" href="https://maps.google.com/?q=Phnom+Penh" target="_blank" rel="noreferrer">មើលទីតាំងក្នុង Google Maps ↗</a>
+          <p class="venue-note" id="venue-address" data-english="Add your venue address in site-config.js">សូមបញ្ចូលឈ្មោះ និងអាសយដ្ឋានទីតាំងពិតប្រាកដនៅទីនេះ</p>
+          <a class="button button-gold" id="maps-link" href="https://maps.google.com/?q=Phnom+Penh" target="_blank" rel="noreferrer" data-english="Open in Google Maps ↗">មើលទីតាំងក្នុង Google Maps ↗</a>
         </section>
 
         <section class="section gallery-section" id="gallery">
           <p class="section-kicker">OUR MOMENTS</p>
-          <h2>កម្រងរូបភាព</h2>
-          <p class="gallery-hint">ជំនួសប្រអប់រូបភាពទាំងនេះដោយរូបថតរបស់អ្នកទាំងពីរ</p>
-          <div class="gallery-grid">
-            <div class="photo-placeholder photo-one"><span>រូបថត ១</span></div>
-            <div class="photo-placeholder photo-two"><span>រូបថត ២</span></div>
-            <div class="photo-placeholder photo-three"><span>រូបថត ៣</span></div>
-            <div class="photo-placeholder photo-four"><span>រូបថត ៤</span></div>
+          <h2 data-english="Photo gallery">កម្រងរូបភាព</h2>
+          <p class="gallery-hint" data-english="Add your photos to site-config.js to make them clickable">ជំនួសប្រអប់រូបភាពទាំងនេះដោយរូបថតរបស់អ្នកទាំងពីរ</p>
+          <div class="gallery-grid" id="photo-gallery">
+            <button class="photo-placeholder photo-one" data-photo-index="0" type="button" disabled><span data-english="Photo 1">រូបថត ១</span></button>
+            <button class="photo-placeholder photo-two" data-photo-index="1" type="button" disabled><span data-english="Photo 2">រូបថត ២</span></button>
+            <button class="photo-placeholder photo-three" data-photo-index="2" type="button" disabled><span data-english="Photo 3">រូបថត ៣</span></button>
+            <button class="photo-placeholder photo-four" data-photo-index="3" type="button" disabled><span data-english="Photo 4">រូបថត ៤</span></button>
           </div>
         </section>
 
         <section class="section thanks-section">
           <p class="section-kicker">WITH LOVE &amp; GRATITUDE</p>
-          <h2>សូមអរគុណ និងសូមអភ័យទោស</h2>
-          <p class="invitation-copy">
+          <h2 data-english="With gratitude and apologies">សូមអរគុណ និងសូមអភ័យទោស</h2>
+          <p class="invitation-copy" data-english="We are deeply grateful for your kind presence and warm wishes as we celebrate our wedding. Please accept our apologies for not being able to deliver this invitation in person.">
             យើងខ្ញុំទាំងពីរ សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះវត្តមានដ៏ឧត្តុង្គឧត្តមរបស់
             លោកអ្នក ដែលបានអញ្ជើញចូលរួមជាកិត្តិយសក្នុងពិធីសិរីសួស្តីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។
             សូមអភ័យទោសដែលពុំបានជូនលិខិតអញ្ជើញដោយផ្ទាល់។
@@ -132,19 +137,19 @@
 
         <section class="section wishes-section" id="wishes">
           <p class="section-kicker">LEAVE A NOTE</p>
-          <h2>សារជូនពរ</h2>
+          <h2 data-english="Send your wishes">សារជូនពរ</h2>
           <form id="rsvp-form" class="rsvp-card">
-            <h3>បញ្ជាក់ពីវត្តមានរបស់អ្នក</h3>
+            <h3 data-english="Please let us know if you can attend">បញ្ជាក់ពីវត្តមានរបស់អ្នក</h3>
             <div class="attendance-options">
-              <label><input type="radio" name="attendance" value="ចូលរួម" required><span>✓ ចូលរួម</span></label>
-              <label><input type="radio" name="attendance" value="មិនអាចចូលរួម"><span>✕ មិនអាចចូលរួម</span></label>
+              <label><input type="radio" name="attendance" value="yes" required><span data-english="✓ Accepts">✓ ចូលរួម</span></label>
+              <label><input type="radio" name="attendance" value="no"><span data-english="✕ Declines">✕ មិនអាចចូលរួម</span></label>
             </div>
-            <label class="field-label" for="guest-name">ឈ្មោះរបស់អ្នក</label>
-            <input id="guest-name" name="name" type="text" maxlength="60" placeholder="បញ្ចូលឈ្មោះ" required>
-            <label class="field-label" for="guest-message">សារជូនពរ</label>
-            <textarea id="guest-message" name="message" rows="3" maxlength="300" placeholder="សូមសរសេរសារជូនពរនៅទីនេះ..." required></textarea>
-            <button class="button button-gold submit-button" type="submit">ផ្ញើសារជូនពរ</button>
-            <p class="form-note">សារនឹងត្រូវរក្សាទុកក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។</p>
+            <label class="field-label" for="guest-name" data-english="Your name">ឈ្មោះរបស់អ្នក</label>
+            <input id="guest-name" name="name" type="text" maxlength="60" placeholder="បញ្ចូលឈ្មោះ" data-english-placeholder="Enter your name" required>
+            <label class="field-label" for="guest-message" data-english="Your wish">សារជូនពរ</label>
+            <textarea id="guest-message" name="message" rows="3" maxlength="300" placeholder="សូមសរសេរសារជូនពរនៅទីនេះ..." data-english-placeholder="Write a message..." required></textarea>
+            <button class="button button-gold submit-button" type="submit" data-english="Send RSVP">ផ្ញើសារជូនពរ</button>
+            <p class="form-note" id="rsvp-note">សារនឹងត្រូវរក្សាទុកក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។</p>
           </form>
           <div class="wishes-list" id="wishes-list" aria-live="polite"></div>
         </section>
@@ -152,9 +157,9 @@
 
       <footer class="footer">
         <div class="ornament" aria-hidden="true">✦ ❧ ✦</div>
-        <p>ដោយក្តីស្រឡាញ់ និងការគោរព</p>
-        <strong>សុខជា <span>&amp;</span> ស្រីនូ</strong>
-        <a href="#home" class="back-top">ត្រឡប់ទៅខាងលើ ↑</a>
+        <p data-english="With love and respect">ដោយក្តីស្រឡាញ់ និងការគោរព</p>
+        <strong><span id="footer-groom">សុខជា</span> <span>&amp;</span> <span id="footer-bride">ស្រីនូ</span></strong>
+        <a href="#home" class="back-top" data-english="Back to top ↑">ត្រឡប់ទៅខាងលើ ↑</a>
       </footer>
     </div>
     <nav class="quick-nav" aria-label="រុករកទំព័រ">
@@ -164,5 +169,10 @@
       <a href="#gallery" aria-label="រូបភាព">▧</a>
       <a href="#wishes" aria-label="សារជូនពរ">♡</a>
     </nav>
+    <audio id="background-music" loop preload="none"></audio>
+    <dialog class="photo-viewer" id="photo-viewer">
+      <button class="photo-viewer-close" id="photo-viewer-close" type="button" aria-label="Close photo">×</button>
+      <img id="photo-viewer-image" alt="">
+    </dialog>
   </body>
 </html>
