@@ -23,6 +23,11 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Version static asset URLs
+        run: |
+          sed -i "s|href=\"styles.css\"|href=\"styles.css?v=${GITHUB_SHA}\"|" index.html
+          sed -i "s|src=\"site-config.js\"|src=\"site-config.js?v=${GITHUB_SHA}\"|" index.html
+          sed -i "s|src=\"script.js\"|src=\"script.js?v=${GITHUB_SHA}\"|" index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files
