@@ -16,7 +16,7 @@ const placeholderFields = [...document.querySelectorAll("[data-english-placehold
   return field;
 });
 
-function getDateParts() {
+function getDateParts(date = weddingDate) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Phnom_Penh",
     weekday: "long",
@@ -26,7 +26,7 @@ function getDateParts() {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
-  }).formatToParts(weddingDate).reduce((parts, part) => {
+  }).formatToParts(date).reduce((parts, part) => {
     parts[part.type] = part.value;
     return parts;
   }, {});
@@ -71,6 +71,14 @@ function formattedEventDate() {
     return `${parts.weekday}, ${parts.month} ${parts.day}, ${parts.year} · ${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
   }
   return `ថ្ងៃ${parts.weekday} ទី${parts.day} ខែ${parts.month} ឆ្នាំ${parts.year} · ម៉ោង ${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
+}
+
+function formattedScheduleDate(date) {
+  const parts = getDateParts(date);
+  if (language === "en") {
+    return `${parts.weekday} · ${parts.month} ${parts.day}, ${parts.year}`;
+  }
+  return `ថ្ងៃ${parts.weekday} · ទី${parts.day} ខែ${parts.month} ឆ្នាំ${parts.year}`;
 }
 
 function updateDateCard() {
@@ -129,6 +137,12 @@ function applyLanguage() {
   languageButton.setAttribute("aria-label", language === "km" ? "Switch to English" : "ប្តូរទៅភាសាខ្មែរ");
 
   document.querySelector("#hero-date").textContent = formattedEventDate();
+  document.title = `${config.groomName} & ${config.brideName} | ${
+    language === "km" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "Wedding invitation"
+  }`;
+  const dayBefore = new Date(weddingDate.getTime() - 24 * 60 * 60 * 1000);
+  document.querySelector("#schedule-day-before").textContent = formattedScheduleDate(dayBefore);
+  document.querySelector("#schedule-day-of").textContent = formattedScheduleDate(weddingDate);
   document.querySelector("#venue-name").textContent = language === "km"
     ? config.venueKhmer
     : config.venueEnglish;
