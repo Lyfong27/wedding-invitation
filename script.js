@@ -137,17 +137,21 @@ function applyLanguage() {
   languageButton.setAttribute("aria-label", language === "km" ? "Switch to English" : "ប្តូរទៅភាសាខ្មែរ");
 
   document.querySelector("#hero-date").textContent = formattedEventDate();
+  document.querySelector("#hero-location").textContent = language === "km"
+    ? config.venueKhmer
+    : config.venueEnglish;
   document.title = `${config.groomName} & ${config.brideName} | ${
     language === "km" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "Wedding invitation"
   }`;
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[property="og:description"]').content = language === "km"
+    ? `សូមចូលរួមអបអរសាទរថ្ងៃពិសេសរបស់ ${config.groomName} និង ${config.brideName}។`
+    : `Join ${config.groomName} and ${config.brideName} to celebrate their wedding.`;
   const dayBefore = new Date(weddingDate.getTime() - 24 * 60 * 60 * 1000);
   document.querySelector("#schedule-day-before").textContent = formattedScheduleDate(dayBefore);
   document.querySelector("#schedule-day-of").textContent = formattedScheduleDate(weddingDate);
-  document.querySelector("#venue-name").textContent = language === "km"
-    ? config.venueKhmer
-    : config.venueEnglish;
   document.querySelector("#venue-address").textContent = config.venueAddress
-    || (language === "km" ? "សូមបញ្ចូលឈ្មោះ និងអាសយដ្ឋានទីតាំងពិតប្រាកដនៅទីនេះ" : "Add your venue address in site-config.js");
+    || (language === "km" ? config.venueKhmer : config.venueEnglish);
   document.querySelector("#maps-link").href = config.mapsUrl;
   document.querySelector("#rsvp-note").textContent = config.googleSheetsUrl
     ? (language === "km" ? "ការឆ្លើយតបនឹងត្រូវបានផ្ញើទៅ Google Sheets។" : "Your response will be sent to Google Sheets.")
@@ -170,6 +174,49 @@ document.querySelector("#maps-link").href = config.mapsUrl;
 document.querySelector("#language-toggle").addEventListener("click", () => {
   language = language === "km" ? "en" : "km";
   applyLanguage();
+});
+
+const shareButton = document.querySelector("#share-button");
+const shareStatus = document.querySelector("#share-status");
+let shareStatusTimer;
+
+function showShareStatus(message) {
+  shareStatus.textContent = message;
+  shareStatus.classList.add("is-visible");
+  window.clearTimeout(shareStatusTimer);
+  shareStatusTimer = window.setTimeout(() => {
+    shareStatus.classList.remove("is-visible");
+  }, 3500);
+}
+
+shareButton.addEventListener("click", async () => {
+  const shareData = {
+    title: document.title,
+    text: language === "km"
+      ? `សូមចូលរួមអបអរសាទរពិធីអាពាហ៍ពិពាហ៍របស់ ${config.groomName} និង ${config.brideName}។`
+      : `Join us to celebrate the wedding of ${config.groomName} and ${config.brideName}.`,
+    url: window.location.href.split("?")[0],
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error("Could not share the invitation.", error);
+        showShareStatus(language === "km" ? "មិនអាចចែករំលែកបានទេ។" : "Could not share the invitation.");
+      }
+    }
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareData.url);
+    showShareStatus(language === "km" ? "បានចម្លងតំណលិខិតអញ្ជើញហើយ។" : "Invitation link copied.");
+  } catch (error) {
+    console.error("Could not copy the invitation link.", error);
+    showShareStatus(`${language === "km" ? "ចម្លងតំណនេះ៖" : "Copy this link:"} ${shareData.url}`);
+  }
 });
 
 const audio = document.querySelector("#background-music");
@@ -239,7 +286,9 @@ galleryButtons.forEach((button, index) => {
 
   const image = document.createElement("img");
   image.src = photoUrl;
-  image.alt = `${language === "km" ? "រូបថត" : "Photo"} ${index + 1}`;
+  image.alt = language === "km"
+    ? `រូបថតកូនប្រុស ${config.groomName} ${index + 1}`
+    : `Portrait ${index + 1} of ${config.groomName}`;
   image.loading = "lazy";
   button.prepend(image);
   button.disabled = false;
@@ -254,6 +303,9 @@ document.querySelector("#photo-viewer-close").addEventListener("click", () => ph
 photoViewer.addEventListener("click", (event) => {
   if (event.target === photoViewer) photoViewer.close();
 });
+
+document.querySelector("#venue-map").src =
+  `https://maps.google.com/maps?q=${encodeURIComponent(config.venueAddress || config.venueEnglish)}&output=embed`;
 
 const form = document.querySelector("#rsvp-form");
 const wishesList = document.querySelector("#wishes-list");
