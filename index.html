@@ -20,7 +20,15 @@
         <div class="hero-pattern" aria-hidden="true"></div>
         <div class="hero-tools">
           <button class="hero-tool" id="language-toggle" type="button" aria-label="Switch language">English</button>
-          <button class="hero-tool" id="music-toggle" type="button" aria-pressed="false" disabled>♫ បើកតន្ត្រី</button>
+          <button class="hero-tool" id="music-toggle" type="button" aria-pressed="false">♫ បើកតន្ត្រី</button>
+          <label class="template-picker">
+            <span class="template-picker-label" data-english="Template">Template</span>
+            <select id="template-select" aria-label="Invitation template">
+              <option value="classic_khmer" data-english="Classic Khmer">Classic Khmer</option>
+              <option value="modern_romantic" data-english="Modern romantic">Modern romantic</option>
+              <option value="cinematic" data-english="Cinematic">Cinematic</option>
+            </select>
+          </label>
         </div>
         <div class="hero-content">
           <p class="hero-overline" data-english="A CELEBRATION OF LOVE">A CELEBRATION OF LOVE</p>
@@ -72,6 +80,21 @@
             <strong id="date-day">១៦</strong>
             <span id="date-month">ខែធ្នូ · ២០២៦</span>
             <span class="date-time" id="date-time">ម៉ោង ៥ ល្ងាច</span>
+          </div>
+        </section>
+
+        <section class="story-section section">
+          <p class="section-kicker">OUR STORY</p>
+          <h2 data-english="A love story begins">រឿងស្នេហ៍របស់យើង</h2>
+          <div class="story-grid">
+            <blockquote data-english="Every love story is beautiful, but ours is our favorite.">
+              “គ្រប់រឿងស្នេហ៍គឺស្រស់ស្អាត ប៉ុន្តែរឿងស្នេហ៍របស់យើងពិសេសបំផុត”
+            </blockquote>
+            <div class="story-details">
+              <div><strong id="story-groom">ថាន លីហ្វុង</strong><span data-english="Groom">កូនប្រុស</span></div>
+              <span class="story-heart" aria-hidden="true">♥</span>
+              <div><strong id="story-bride">មិនទាន់ដឹងច្បាស់</strong><span data-english="Bride">កូនស្រី</span></div>
+            </div>
           </div>
         </section>
 

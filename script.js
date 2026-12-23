@@ -1,5 +1,13 @@
 const config = window.INVITATION_CONFIG;
 if (!config) throw new Error("site-config.js did not load.");
+document.body.dataset.template = config.templateStyle || "classic_khmer";
+document.querySelector("#story-groom").textContent = config.groomName;
+document.querySelector("#story-bride").textContent = config.brideName;
+const templateSelect = document.querySelector("#template-select");
+templateSelect.value = config.templateStyle || "classic_khmer";
+templateSelect.addEventListener("change", () => {
+  document.body.dataset.template = templateSelect.value;
+});
 
 const weddingDate = new Date(config.weddingDate);
 if (Number.isNaN(weddingDate.getTime())) {
@@ -221,13 +229,51 @@ shareButton.addEventListener("click", async () => {
 
 const audio = document.querySelector("#background-music");
 const musicButton = document.querySelector("#music-toggle");
-if (config.musicUrl) {
-  audio.src = config.musicUrl;
-  musicButton.disabled = false;
+let musicContext;
+let musicTimer;
+let musicStarted = false;
+
+function playOriginalInstrumental() {
+  musicContext = musicContext || new (window.AudioContext || window.webkitAudioContext)();
+  const master = musicContext.createGain();
+  master.gain.setValueAtTime(0.0001, musicContext.currentTime);
+  master.gain.exponentialRampToValueAtTime(0.075, musicContext.currentTime + 0.8);
+  master.connect(musicContext.destination);
+
+  const melody = [261.63, 293.66, 329.63, 392.00, 349.23, 329.63, 293.66, 261.63];
+  let step = 0;
+
+  const scheduleNote = () => {
+    if (!musicStarted) return;
+    const note = melody[step % melody.length];
+    const oscillator = musicContext.createOscillator();
+    const gain = musicContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(note, musicContext.currentTime);
+    gain.gain.setValueAtTime(0.0001, musicContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.09, musicContext.currentTime + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, musicContext.currentTime + 1.25);
+    oscillator.connect(gain);
+    gain.connect(master);
+    oscillator.start();
+    oscillator.stop(musicContext.currentTime + 1.3);
+
+    step += 1;
+  };
+
+  scheduleNote();
+  musicTimer = window.setInterval(scheduleNote, 1500);
+  musicStarted = true;
+  master.gain.cancelScheduledValues(musicContext.currentTime);
+  master.gain.setValueAtTime(0.075, musicContext.currentTime);
+  return master;
 }
 
+let musicMaster;
+musicButton.disabled = false;
+
 function updateMusicLabel() {
-  const playing = !audio.paused;
+  const playing = musicStarted;
   musicButton.textContent = playing
     ? (language === "km" ? "♫ បិទតន្ត្រី" : "♫ Pause music")
     : (language === "km" ? "♫ បើកតន្ត្រី" : "♫ Play music");
@@ -236,18 +282,33 @@ function updateMusicLabel() {
 
 musicButton.addEventListener("click", async () => {
   try {
-    if (audio.paused) await audio.play();
-    else audio.pause();
+    if (!musicStarted) {
+      musicMaster = playOriginalInstrumental();
+      updateMusicLabel();
+      return;
+    }
+
+    musicStarted = false;
+    window.clearInterval(musicTimer);
+    if (musicMaster) {
+      musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+      musicMaster.gain.setValueAtTime(
+        Math.max(0.0001, musicMaster.gain.value),
+        musicContext.currentTime
+      );
+      musicMaster.gain.exponentialRampToValueAtTime(
+        0.0001,
+        musicContext.currentTime + 0.35
+      );
+    }
     updateMusicLabel();
   } catch (error) {
-    console.error("Could not play the configured music file.", error);
+    console.error("Could not play the original instrumental.", error);
     window.alert(language === "km"
-      ? "មិនអាចចាក់តន្ត្រីបានទេ។ សូមពិនិត្យ musicUrl ក្នុង site-config.js។"
-      : "Music could not be played. Check musicUrl in site-config.js.");
+      ? "កម្មវិធីទូរស័ព្ទបានទប់ស្កាត់សំឡេង។ សូមចុចប៊ូតុងម្តងទៀត។"
+      : "Your browser blocked the music. Tap the button again.");
   }
 });
-audio.addEventListener("pause", updateMusicLabel);
-audio.addEventListener("play", updateMusicLabel);
 
 document.querySelector("#calendar-button").addEventListener("click", () => {
   const toIcsUtc = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g, "");

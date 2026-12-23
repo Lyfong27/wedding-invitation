@@ -1,4 +1,5 @@
 window.INVITATION_CONFIG = {
+  templateStyle: "classic_khmer",
   groomName: "ថាន លីហ្វុង",
   brideName: "មិនទាន់ដឹងច្បាស់",
   weddingDate: "2027-12-09T17:00:00+07:00",

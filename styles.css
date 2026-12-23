@@ -75,6 +75,26 @@ a { color: inherit; }
 
 .hero-tools { position: absolute; z-index: 2; top: 38px; right: 40px; display: flex; gap: 8px; }
 .hero-tool { padding: 6px 12px; border: 1px solid #d6b36a99; border-radius: 30px; color: #f5e8c4; background: #102d1caa; cursor: pointer; font-size: .82rem; }
+.template-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px 5px 10px;
+  border: 1px solid #d6b36a99;
+  border-radius: 30px;
+  color: #f5e8c4;
+  background: #102d1caa;
+  font-size: .78rem;
+}
+.template-picker select {
+  max-width: 118px;
+  border: 0;
+  outline: 0;
+  color: #f5e8c4;
+  background: #102d1c;
+  font: inherit;
+  cursor: pointer;
+}
 .hero-tool:disabled { opacity: .6; cursor: not-allowed; }
 .hero-tool:focus-visible { outline: 2px solid #f0dfb8; outline-offset: 3px; }
 
@@ -480,4 +500,120 @@ body {
   .countdown { gap: 5px; }
   .countdown div { min-width: 55px; }
   .schedule-item { grid-template-columns: 100px 1fr; }
+}
+
+/* Optional template themes */
+body[data-template="modern_romantic"] {
+  --green: #6f3f48;
+  --deep-green: #4c2932;
+  --gold: #c99d8b;
+  --cream: #fffaf8;
+  --ink: #4a3538;
+  background: #f8f1ef;
+}
+
+body[data-template="modern_romantic"] .hero {
+  background:
+    radial-gradient(ellipse at 10% 10%, #b98e8655, transparent 30rem),
+    linear-gradient(145deg, #4c2932 0%, #76505a 58%, #3d2229 100%);
+}
+
+body[data-template="modern_romantic"] .hero-portrait {
+  border-radius: 180px 180px 12px 12px;
+  border-color: #dfc2b988;
+}
+
+body[data-template="modern_romantic"] .hero-portrait img {
+  border-radius: 172px 172px 7px 7px;
+}
+
+body[data-template="modern_romantic"] .button-gold,
+body[data-template="modern_romantic"] .date-card,
+body[data-template="modern_romantic"] .countdown-section {
+  background: #8b5b64;
+}
+
+body[data-template="cinematic"] {
+  --green: #18322f;
+  --deep-green: #0d211f;
+  --gold: #d2b66f;
+  --cream: #f8f6ef;
+  --ink: #25312f;
+  background: #edeadf;
+}
+
+body[data-template="cinematic"] .hero {
+  background:
+    linear-gradient(90deg, #081a18ee 0%, #16312cce 52%, #081a18aa 100%),
+    radial-gradient(ellipse at 78% 25%, #456b6355, transparent 35rem),
+    #0d211f;
+}
+
+body[data-template="cinematic"] .hero-portrait::before {
+  inset: 10px;
+  border-width: 2px;
+}
+
+body[data-template="cinematic"] .date-card {
+  background: #102824;
+}
+
+body[data-template="cinematic"] .countdown-section {
+  background:
+    linear-gradient(180deg, #1b3933 0%, #0d211f 100%);
+}
+
+.story-section {
+  background: var(--cream);
+  border-top: 1px solid #dacba6;
+  border-bottom: 1px solid #dacba6;
+}
+
+.story-grid {
+  max-width: 610px;
+  margin: 0 auto;
+}
+
+.story-grid blockquote {
+  margin: 0 auto 28px;
+  color: var(--ink);
+  font-family: Georgia, "Khmer OS Battambang", serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  line-height: 2;
+}
+
+.story-details {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.story-details div {
+  display: grid;
+  gap: 3px;
+  padding: 14px 10px;
+  border-top: 1px solid #d6c9a5;
+  border-bottom: 1px solid #d6c9a5;
+}
+
+.story-details strong {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.story-details div span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.story-heart {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #c8aa70;
+  border-radius: 50%;
+  color: #ad8351;
+  background: var(--cream);
 }
