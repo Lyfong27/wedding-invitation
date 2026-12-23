@@ -470,6 +470,17 @@ body {
   transition: opacity .2s ease, transform .2s ease;
 }
 .share-status.is-visible { opacity: 1; transform: translateY(0); }
+.youtube-music-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  left: -10px;
+  bottom: 0;
+  opacity: 0.01;
+  pointer-events: none;
+}
+.youtube-music-player iframe { width: 1px; height: 1px; border: 0; }
 
 @media (max-width: 640px) {
   .hero {

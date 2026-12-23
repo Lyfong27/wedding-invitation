@@ -227,49 +227,9 @@ shareButton.addEventListener("click", async () => {
   }
 });
 
-const audio = document.querySelector("#background-music");
 const musicButton = document.querySelector("#music-toggle");
-let musicContext;
-let musicTimer;
 let musicStarted = false;
-
-function playOriginalInstrumental() {
-  musicContext = musicContext || new (window.AudioContext || window.webkitAudioContext)();
-  const master = musicContext.createGain();
-  master.gain.setValueAtTime(0.0001, musicContext.currentTime);
-  master.gain.exponentialRampToValueAtTime(0.075, musicContext.currentTime + 0.8);
-  master.connect(musicContext.destination);
-
-  const melody = [261.63, 293.66, 329.63, 392.00, 349.23, 329.63, 293.66, 261.63];
-  let step = 0;
-
-  const scheduleNote = () => {
-    if (!musicStarted) return;
-    const note = melody[step % melody.length];
-    const oscillator = musicContext.createOscillator();
-    const gain = musicContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(note, musicContext.currentTime);
-    gain.gain.setValueAtTime(0.0001, musicContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.09, musicContext.currentTime + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, musicContext.currentTime + 1.25);
-    oscillator.connect(gain);
-    gain.connect(master);
-    oscillator.start();
-    oscillator.stop(musicContext.currentTime + 1.3);
-
-    step += 1;
-  };
-
-  scheduleNote();
-  musicTimer = window.setInterval(scheduleNote, 1500);
-  musicStarted = true;
-  master.gain.cancelScheduledValues(musicContext.currentTime);
-  master.gain.setValueAtTime(0.075, musicContext.currentTime);
-  return master;
-}
-
-let musicMaster;
+const youtubeFrame = document.querySelector("#youtube-music-frame");
 musicButton.disabled = false;
 
 function updateMusicLabel() {
@@ -283,27 +243,30 @@ function updateMusicLabel() {
 musicButton.addEventListener("click", async () => {
   try {
     if (!musicStarted) {
-      musicMaster = playOriginalInstrumental();
+      const videoId = config.youtubeVideoId || "BZrpn0gY-lg";
+      const origin = encodeURIComponent(window.location.origin);
+      if (youtubeFrame.src === "about:blank") {
+        youtubeFrame.src =
+          `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&autoplay=1&loop=1&playlist=${videoId}&controls=0&rel=0&playsinline=1&origin=${origin}`;
+      } else {
+        youtubeFrame.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+          "https://www.youtube-nocookie.com"
+        );
+      }
+      musicStarted = true;
       updateMusicLabel();
       return;
     }
 
     musicStarted = false;
-    window.clearInterval(musicTimer);
-    if (musicMaster) {
-      musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
-      musicMaster.gain.setValueAtTime(
-        Math.max(0.0001, musicMaster.gain.value),
-        musicContext.currentTime
-      );
-      musicMaster.gain.exponentialRampToValueAtTime(
-        0.0001,
-        musicContext.currentTime + 0.35
-      );
-    }
+    youtubeFrame.contentWindow.postMessage(
+      JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+      "https://www.youtube-nocookie.com"
+    );
     updateMusicLabel();
   } catch (error) {
-    console.error("Could not play the original instrumental.", error);
+    console.error("Could not control the YouTube music player.", error);
     window.alert(language === "km"
       ? "កម្មវិធីទូរស័ព្ទបានទប់ស្កាត់សំឡេង។ សូមចុចប៊ូតុងម្តងទៀត។"
       : "Your browser blocked the music. Tap the button again.");

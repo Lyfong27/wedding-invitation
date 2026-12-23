@@ -14,5 +14,6 @@ window.INVITATION_CONFIG = {
     "images/photo-4.jpg",
   ],
   musicUrl: "",
+  youtubeVideoId: "BZrpn0gY-lg",
   googleSheetsUrl: "",
 };
