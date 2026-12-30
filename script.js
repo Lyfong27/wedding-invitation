@@ -240,20 +240,18 @@ function updateMusicLabel() {
   musicButton.setAttribute("aria-pressed", String(playing));
 }
 
+const videoId = config.youtubeVideoId || "BZrpn0gY-lg";
+const origin = encodeURIComponent(window.location.origin);
+youtubeFrame.src =
+  `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&autoplay=1&loop=1&playlist=${videoId}&controls=0&rel=0&playsinline=1&origin=${origin}`;
+
 musicButton.addEventListener("click", async () => {
   try {
     if (!musicStarted) {
-      const videoId = config.youtubeVideoId || "BZrpn0gY-lg";
-      const origin = encodeURIComponent(window.location.origin);
-      if (youtubeFrame.src === "about:blank") {
-        youtubeFrame.src =
-          `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&autoplay=1&loop=1&playlist=${videoId}&controls=0&rel=0&playsinline=1&origin=${origin}`;
-      } else {
-        youtubeFrame.contentWindow.postMessage(
-          JSON.stringify({ event: "command", func: "playVideo", args: [] }),
-          "https://www.youtube-nocookie.com"
-        );
-      }
+      youtubeFrame.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+        "https://www.youtube-nocookie.com"
+      );
       musicStarted = true;
       updateMusicLabel();
       return;
