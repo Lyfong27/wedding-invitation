@@ -20,7 +20,7 @@ To add original music, upload an MP3 or OGG file into the `music` folder in the 
 musicUrl: "music/our-song.mp3",
 ```
 
-The opening hero also plays `videos/wedding-intro.mp4` muted and on repeat. Replace that file to use another H.264 MP4 clip. Browsers block sound autoplay in many cases, so the YouTube song starts automatically where allowed; guests can use the music button if it is blocked.
+The opening video section plays `videos/wedding-intro.mp4` muted and on repeat, with the full video frame visible. Replace that file to use another H.264 MP4 clip. Browsers block sound autoplay in many cases, so the YouTube song starts automatically where allowed; guests can use the music button if it is blocked.
 
 The gallery displays up to four photos. Keep the filenames and letter case exactly the same as the uploaded files.
 

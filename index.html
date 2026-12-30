@@ -16,12 +16,8 @@
   </head>
   <body>
     <div class="page-shell">
-      <header class="hero" id="home">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/photo-1.jpg" aria-hidden="true">
-          <source src="videos/wedding-intro.mp4" type="video/mp4">
-        </video>
-        <div class="hero-pattern" aria-hidden="true"></div>
-        <div class="hero-tools">
+      <section class="intro-video-section" aria-label="Pre-wedding video">
+        <div class="intro-video-tools">
           <button class="hero-tool" id="language-toggle" type="button" aria-label="Switch language">English</button>
           <button class="hero-tool" id="music-toggle" type="button" aria-pressed="false">♫ បើកតន្ត្រី</button>
           <label class="template-picker">
@@ -33,6 +29,12 @@
             </select>
           </label>
         </div>
+        <video class="intro-video" autoplay muted loop playsinline controls preload="metadata" poster="images/photo-1.jpg" aria-label="Pre-wedding video">
+          <source src="videos/wedding-intro.mp4" type="video/mp4">
+        </video>
+      </section>
+      <header class="hero" id="home">
+        <div class="hero-pattern" aria-hidden="true"></div>
         <div class="hero-content">
           <p class="hero-overline" data-english="A CELEBRATION OF LOVE">A CELEBRATION OF LOVE</p>
           <div class="gold-rule" aria-hidden="true"><span>✦</span></div>

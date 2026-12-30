@@ -50,20 +50,42 @@ a { color: inherit; }
     linear-gradient(145deg, #102d1c, #1d4727 54%, #112d1d);
 }
 
-.hero-video {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
+.intro-video-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: radial-gradient(ellipse at center, #294a32 0%, #142a1c 58%, #0c1710 100%);
+}
+
+.intro-video-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: .3;
+}
+
+.intro-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100svh - 100px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border: 1px solid #d6bd836e;
+  background: #000;
+  box-shadow: 0 16px 48px #0006;
 }
 
 .hero::before, .hero::after {
   content: "";
   position: absolute;
-  z-index: 3;
   inset: 18px;
   border: 1px solid #d6b36a80;
   pointer-events: none;
@@ -76,7 +98,6 @@ a { color: inherit; }
 
 .hero-pattern {
   position: absolute;
-  z-index: 1;
   inset: 0;
   opacity: .13;
   background-image:
@@ -85,7 +106,6 @@ a { color: inherit; }
   mask-image: radial-gradient(ellipse, #000 0%, transparent 72%);
 }
 
-.hero-tools { position: absolute; z-index: 4; top: 38px; right: 40px; display: flex; gap: 8px; }
 .hero-tool { padding: 6px 12px; border: 1px solid #d6b36a99; border-radius: 30px; color: #f5e8c4; background: #102d1caa; cursor: pointer; font-size: .82rem; }
 .template-picker {
   display: flex;
@@ -110,7 +130,7 @@ a { color: inherit; }
 .hero-tool:disabled { opacity: .6; cursor: not-allowed; }
 .hero-tool:focus-visible { outline: 2px solid #f0dfb8; outline-offset: 3px; }
 
-.hero-content { position: relative; z-index: 2; width: min(100%, 560px); }
+.hero-content { position: relative; z-index: 1; width: min(100%, 560px); }
 .eyebrow { color: var(--pale-gold); font-size: 1.25rem; letter-spacing: .08em; margin: 0 0 12px; }
 .hero-kicker { color: #e4c985; margin: 20px 0 5px; font-size: 1.1rem; }
 .gold-rule { display: flex; align-items: center; gap: 12px; justify-content: center; color: var(--gold); }
@@ -502,7 +522,8 @@ body {
     padding: 112px 35px 66px;
     text-align: center;
   }
-  .hero-tools { top: 43px; right: 0; left: 0; justify-content: center; }
+  .intro-video-section { padding-right: 12px; padding-left: 12px; }
+  .intro-video-tools { gap: 6px; }
   .hero-content .gold-rule { justify-content: center; }
   .hero-content .eyebrow { font-size: .95rem; }
   .hero h1 { text-align: center; font-size: clamp(2rem, 9vw, 3rem); }
